@@ -59,4 +59,4 @@ gem "vite_rails", "~> 3.11"
 
 gem "packs-rails", "~> 0.1.1"
 
-gem "packwerk", "~> 3.3", groups: [ :development, :test ]
+gem "packwerk", "~> 3.4", groups: [ :development, :test ]
