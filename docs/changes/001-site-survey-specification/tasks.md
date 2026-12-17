@@ -21,13 +21,18 @@
 - [x] Q3: Typelizer types are current and `tsc` passes. Test: the CI step, `npm run check`
 
 ## Review (step 6)
-Walk-through over HTTP on 2026-11-22 (no browser available): S1, S2, S3 as expected; browser check pending.
+Walk-through over HTTP on 2026-11-22 (no browser available): S1, S2, S3 as expected.
+Browser check on 2026-12-01 in Chrome against `bin/dev`: the same results for S1, S2, S3, entered
+through the new survey form (S1 and S3 as two points of one survey, adding the second point in the
+form). A blank form shows a message next to each required field. No console errors. Fields were
+set through the DOM and the page read as text, because screenshots and mouse clicks timed out in
+that browser, so the layout itself was not looked at.
 - S1: 11,359 J, Specified, recommends PR-12, also fits PR-24, PR-18 does not fit ("deflects 700 mm, 600 mm free"), PR-4 too weak.
 - S2: energy unknown ("maximum load not given"), Incomplete, no recommendation, no barriers listed.
 - S3: 83,334 J, Engineering review ("no barrier rated high enough"), no recommendation.
 - A blank site name redirects to /surveys/new; the next GET carries `errors.site_name`.
 - Found and fixed: `bin/ci` failed intermittently because parallel test workers raced to build the Vite test assets after `bin/setup`; `test/test_helper.rb` now builds them once first.
-- [ ] Pull request opened from the PR template, linked to this change
+- [x] Pull request opened from the PR template, linked to this change (#3)
 - [ ] Reviewed by a person against the proposal
 
 ## Release + observe (step 7)
