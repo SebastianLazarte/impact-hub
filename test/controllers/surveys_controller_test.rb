@@ -41,6 +41,25 @@ class SurveysControllerTest < ActionDispatch::IntegrationTest
     assert_equal [ "incomplete", [] ], [ point(0).dig("outcome", "status"), point(0)["barriers"] ]
   end
 
+  test "IH-24: an unknown clearance shows a site check with its reason, and IH-17: why a covering barrier is not fitting" do
+    get survey_path(create_survey(with_point(s1, "clearance_mm" => "", "clearance_mm_source" => "")))
+    assert_equal [ "needs_site_check", "clearance not given" ], point(0)["outcome"].values_at("status", "reason")
+    assert_nil point(0)["recommendation"]
+    pr12 = point(0)["barriers"].find { _1["name"] == "PR-12" }
+    assert_equal [ "check_space", "clearance not given" ], pr12.values_at("verdict", "reason")
+  end
+
+  test "IH-18: engineering review shows its reason on the page" do
+    get survey_path(create_survey(with_point(s1, "clearance_mm" => "100")))
+    assert_equal [ "engineering_review", "the barriers that cover it do not fit the space" ],
+      point(0)["outcome"].values_at("status", "reason")
+
+    s3 = { "application" => "column", "vehicle_mass_kg" => "12000", "max_load_kg" => "3000", "speed_kmh" => "12" }
+    get survey_path(create_survey(with_point(s1, s3)))
+    assert_equal [ "engineering_review", "no barrier rated high enough" ], point(0)["outcome"].values_at("status", "reason")
+    assert_nil point(0)["recommendation"]
+  end
+
   test "IH-22: the survey page says the catalog is example values" do
     get survey_path(@s1)
     assert_equal "example values, not manufacturer data", inertia_page.dig("props", "catalog_notice")
